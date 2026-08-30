@@ -184,8 +184,8 @@ Alternatively deploy the GHCR image emitted by the workflow. If the package is p
 
 Final submission links (replace placeholders after deployment):
 
-- GitHub repository: **`<FINAL_GITHUB_REPOSITORY_URL>`**
+- GitHub repository: **https://github.com/rojeeme/eduguard-ai**
 - Live SnapDeploy application: **`<FINAL_LIVE_APPLICATION_URL>`**
-- Published GHCR image: **`ghcr.io/<lowercase-owner>/<lowercase-repository>:latest`**
+- Published GHCR image: **`ghcr.io/rojeeme/eduguard-ai:latest`**
 
 Project source code is MIT licensed (`LICENSE`). The UCI dataset remains separately licensed under CC BY 4.0 and requires the attribution in section 2.
