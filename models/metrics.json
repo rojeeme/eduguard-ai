@@ -1,0 +1,955 @@
+{
+  "metadata": {
+    "random_seed": 42,
+    "split": {
+      "strategy": "stratified",
+      "train_rows": 3539,
+      "test_rows": 885,
+      "test_fraction": 0.2,
+      "candidate_validation_fraction_of_training": 0.2
+    },
+    "dataset": {
+      "dataset_id": 697,
+      "source_url": "https://archive.ics.uci.edu/static/public/697/data.csv",
+      "downloaded_at_utc": "2026-08-30T16:43:24.136752+00:00",
+      "file": "data\\raw\\uci_697.csv",
+      "sha256": "a1b1a6531bbb93a5c7fdf0093b47172776652a4ffb12342fb79655c85b74801b",
+      "rows": 4424,
+      "columns": 37,
+      "feature_count": 36,
+      "target": "Target",
+      "class_counts": {
+        "Dropout": 1421,
+        "Enrolled": 794,
+        "Graduate": 2209
+      },
+      "missing_values": 0,
+      "column_names": [
+        "Marital Status",
+        "Application mode",
+        "Application order",
+        "Course",
+        "Daytime/evening attendance",
+        "Previous qualification",
+        "Previous qualification (grade)",
+        "Nacionality",
+        "Mother's qualification",
+        "Father's qualification",
+        "Mother's occupation",
+        "Father's occupation",
+        "Admission grade",
+        "Displaced",
+        "Educational special needs",
+        "Debtor",
+        "Tuition fees up to date",
+        "Gender",
+        "Scholarship holder",
+        "Age at enrollment",
+        "International",
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (enrolled)",
+        "Curricular units 1st sem (evaluations)",
+        "Curricular units 1st sem (approved)",
+        "Curricular units 1st sem (grade)",
+        "Curricular units 1st sem (without evaluations)",
+        "Curricular units 2nd sem (credited)",
+        "Curricular units 2nd sem (enrolled)",
+        "Curricular units 2nd sem (evaluations)",
+        "Curricular units 2nd sem (approved)",
+        "Curricular units 2nd sem (grade)",
+        "Curricular units 2nd sem (without evaluations)",
+        "Unemployment rate",
+        "Inflation rate",
+        "GDP",
+        "Target"
+      ],
+      "license": {
+        "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "citation": {
+        "title": "Predict students' dropout and academic success",
+        "authors": [
+          "Realinho, V.",
+          "Machado, J.",
+          "Baptista, L.",
+          "Martins, M. V."
+        ],
+        "year": 2021,
+        "repository": "UCI Machine Learning Repository",
+        "doi": "10.24432/C5MC89",
+        "url": "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success"
+      }
+    },
+    "selection_rule": "highest validation macro-F1; test set used once",
+    "sensitive_attributes_policy": "Excluded from every predictive feature set; retained only for audit"
+  },
+  "stages": {
+    "enrolment": {
+      "selected_model": "random_forest",
+      "candidate_validation_metrics": {
+        "logistic_regression": {
+          "validation": {
+            "accuracy": 0.615819209039548,
+            "balanced_accuracy": 0.4820621942528967,
+            "macro_f1": 0.4651571308624205,
+            "weighted_f1": 0.5609653032326792,
+            "dropout_recall": 0.4713656387665198,
+            "multiclass_roc_auc_ovr_macro": 0.7070790465127924,
+            "log_loss": 0.8758071964209444,
+            "multiclass_brier_score": 0.5072337141355423,
+            "expected_calibration_error_10_bin": 0.03399944909807378,
+            "per_class": {
+              "Dropout": {
+                "precision": 0.6294117647058823,
+                "recall": 0.4713656387665198,
+                "f1-score": 0.5390428211586902,
+                "support": 227
+              },
+              "Enrolled": {
+                "precision": 0.5294117647058824,
+                "recall": 0.07086614173228346,
+                "f1-score": 0.125,
+                "support": 127
+              },
+              "Graduate": {
+                "precision": 0.6142034548944337,
+                "recall": 0.903954802259887,
+                "f1-score": 0.7314285714285714,
+                "support": 354
+              }
+            },
+            "confusion_matrix": [
+              [
+                107,
+                3,
+                117
+              ],
+              [
+                34,
+                9,
+                84
+              ],
+              [
+                29,
+                5,
+                320
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "Dropout",
+              "Enrolled",
+              "Graduate"
+            ]
+          }
+        },
+        "random_forest": {
+          "validation": {
+            "accuracy": 0.6638418079096046,
+            "balanced_accuracy": 0.5544978870473267,
+            "macro_f1": 0.5565205198245027,
+            "weighted_f1": 0.6346703404261603,
+            "dropout_recall": 0.6123348017621145,
+            "multiclass_roc_auc_ovr_macro": 0.7702733129738254,
+            "log_loss": 0.8143235615494618,
+            "multiclass_brier_score": 0.4714512822198824,
+            "expected_calibration_error_10_bin": 0.04891987678500643,
+            "per_class": {
+              "Dropout": {
+                "precision": 0.695,
+                "recall": 0.6123348017621145,
+                "f1-score": 0.6510538641686182,
+                "support": 227
+              },
+              "Enrolled": {
+                "precision": 0.46,
+                "recall": 0.18110236220472442,
+                "f1-score": 0.2598870056497175,
+                "support": 127
+              },
+              "Graduate": {
+                "precision": 0.6724890829694323,
+                "recall": 0.8700564971751412,
+                "f1-score": 0.7586206896551724,
+                "support": 354
+              }
+            },
+            "confusion_matrix": [
+              [
+                139,
+                9,
+                79
+              ],
+              [
+                33,
+                23,
+                71
+              ],
+              [
+                28,
+                18,
+                308
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "Dropout",
+              "Enrolled",
+              "Graduate"
+            ]
+          }
+        },
+        "hist_gradient_boosting": {
+          "validation": {
+            "accuracy": 0.6652542372881356,
+            "balanced_accuracy": 0.5300774114577423,
+            "macro_f1": 0.5189899596306216,
+            "weighted_f1": 0.614248998383822,
+            "dropout_recall": 0.5550660792951542,
+            "multiclass_roc_auc_ovr_macro": 0.7834156856542643,
+            "log_loss": 0.8123334519338709,
+            "multiclass_brier_score": 0.46932251638752837,
+            "expected_calibration_error_10_bin": 0.07416554337836934,
+            "per_class": {
+              "Dropout": {
+                "precision": 0.711864406779661,
+                "recall": 0.5550660792951542,
+                "f1-score": 0.6237623762376238,
+                "support": 227
+              },
+              "Enrolled": {
+                "precision": 0.6,
+                "recall": 0.09448818897637795,
+                "f1-score": 0.16326530612244897,
+                "support": 127
+              },
+              "Graduate": {
+                "precision": 0.6516634050880626,
+                "recall": 0.940677966101695,
+                "f1-score": 0.7699421965317919,
+                "support": 354
+              }
+            },
+            "confusion_matrix": [
+              [
+                126,
+                6,
+                95
+              ],
+              [
+                32,
+                12,
+                83
+              ],
+              [
+                19,
+                2,
+                333
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "Dropout",
+              "Enrolled",
+              "Graduate"
+            ]
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.6045197740112994,
+        "balanced_accuracy": 0.4987869102546066,
+        "macro_f1": 0.4941528180779038,
+        "weighted_f1": 0.575146906068044,
+        "dropout_recall": 0.5633802816901409,
+        "multiclass_roc_auc_ovr_macro": 0.743483893938131,
+        "log_loss": 0.8516075761016894,
+        "multiclass_brier_score": 0.49860973283379545,
+        "expected_calibration_error_10_bin": 0.03622701668004291,
+        "per_class": {
+          "Dropout": {
+            "precision": 0.6153846153846154,
+            "recall": 0.5633802816901409,
+            "f1-score": 0.5882352941176471,
+            "support": 284
+          },
+          "Enrolled": {
+            "precision": 0.328125,
+            "recall": 0.1320754716981132,
+            "f1-score": 0.18834080717488788,
+            "support": 159
+          },
+          "Graduate": {
+            "precision": 0.6310160427807486,
+            "recall": 0.8009049773755657,
+            "f1-score": 0.7058823529411765,
+            "support": 442
+          }
+        },
+        "confusion_matrix": [
+          [
+            160,
+            17,
+            107
+          ],
+          [
+            38,
+            21,
+            100
+          ],
+          [
+            62,
+            26,
+            354
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Dropout",
+          "Enrolled",
+          "Graduate"
+        ]
+      },
+      "fairness": {
+        "gender": [
+          {
+            "group": "Female",
+            "sample_size": 570,
+            "actual_dropout_count": 139,
+            "actual_dropout_rate": 0.24385964912280703,
+            "dropout_recall": 0.5611510791366906,
+            "dropout_false_negative_rate": 0.4388489208633094,
+            "mean_dropout_probability": 0.29651787879137553,
+            "calibration_gap": 0.05265822966856851,
+            "dropout_brier_score": 0.1440612813971554,
+            "false_negative_count": 61
+          },
+          {
+            "group": "Male",
+            "sample_size": 315,
+            "actual_dropout_count": 145,
+            "actual_dropout_rate": 0.4603174603174603,
+            "dropout_recall": 0.5655172413793104,
+            "dropout_false_negative_rate": 0.43448275862068964,
+            "mean_dropout_probability": 0.37078361245614727,
+            "calibration_gap": -0.08953384786131302,
+            "dropout_brier_score": 0.1868239794214177,
+            "false_negative_count": 63
+          }
+        ],
+        "age_band": [
+          {
+            "group": "21-24",
+            "sample_size": 161,
+            "actual_dropout_count": 48,
+            "actual_dropout_rate": 0.2981366459627329,
+            "dropout_recall": 0.4583333333333333,
+            "dropout_false_negative_rate": 0.5416666666666667,
+            "mean_dropout_probability": 0.3257809507771833,
+            "calibration_gap": 0.02764430481445035,
+            "dropout_brier_score": 0.17564765296863574,
+            "false_negative_count": 26
+          },
+          {
+            "group": "25+",
+            "sample_size": 234,
+            "actual_dropout_count": 129,
+            "actual_dropout_rate": 0.5512820512820513,
+            "dropout_recall": 0.7984496124031008,
+            "dropout_false_negative_rate": 0.20155038759689925,
+            "mean_dropout_probability": 0.5210678924303379,
+            "calibration_gap": -0.030214158851713413,
+            "dropout_brier_score": 0.19257535913974272,
+            "false_negative_count": 26
+          },
+          {
+            "group": "<=20",
+            "sample_size": 490,
+            "actual_dropout_count": 107,
+            "actual_dropout_rate": 0.21836734693877552,
+            "dropout_recall": 0.32710280373831774,
+            "dropout_false_negative_rate": 0.6728971962616823,
+            "mean_dropout_probability": 0.22741103863458137,
+            "calibration_gap": 0.00904369169580585,
+            "dropout_brier_score": 0.13800526070913266,
+            "false_negative_count": 72
+          }
+        ]
+      },
+      "global_permutation_importance": [
+        {
+          "feature": "Tuition fees up to date",
+          "mean_macro_f1_decrease": 0.05859523395803703,
+          "std": 0.005856341341849018
+        },
+        {
+          "feature": "Scholarship holder",
+          "mean_macro_f1_decrease": 0.014551127432970405,
+          "std": 0.008342926453698012
+        },
+        {
+          "feature": "Father's occupation",
+          "mean_macro_f1_decrease": 0.012142218571569293,
+          "std": 0.005600718157285868
+        },
+        {
+          "feature": "Unemployment rate",
+          "mean_macro_f1_decrease": 0.0106863301561551,
+          "std": 0.005988195617654822
+        },
+        {
+          "feature": "Previous qualification",
+          "mean_macro_f1_decrease": 0.009894434765295435,
+          "std": 0.00532553295804338
+        },
+        {
+          "feature": "Debtor",
+          "mean_macro_f1_decrease": 0.008258267111109836,
+          "std": 0.005737777255420781
+        },
+        {
+          "feature": "Inflation rate",
+          "mean_macro_f1_decrease": 0.00699355246058263,
+          "std": 0.004924899540286138
+        },
+        {
+          "feature": "Course",
+          "mean_macro_f1_decrease": 0.0057403827225458075,
+          "std": 0.009076866207574419
+        },
+        {
+          "feature": "Previous qualification (grade)",
+          "mean_macro_f1_decrease": 0.004611120698459166,
+          "std": 0.008295724730020953
+        },
+        {
+          "feature": "Father's qualification",
+          "mean_macro_f1_decrease": 0.0044291850847798814,
+          "std": 0.006225695049856332
+        },
+        {
+          "feature": "GDP",
+          "mean_macro_f1_decrease": 0.003851888593499749,
+          "std": 0.004796978162848392
+        },
+        {
+          "feature": "Application mode",
+          "mean_macro_f1_decrease": 0.0020324796184898945,
+          "std": 0.010005068750634923
+        },
+        {
+          "feature": "Mother's occupation",
+          "mean_macro_f1_decrease": 0.0016223961003954217,
+          "std": 0.005911384468408725
+        },
+        {
+          "feature": "Admission grade",
+          "mean_macro_f1_decrease": 0.0013510563127372718,
+          "std": 0.00841453716232696
+        },
+        {
+          "feature": "International",
+          "mean_macro_f1_decrease": 4.489790319099166e-06,
+          "std": 0.00034745471282993004
+        },
+        {
+          "feature": "Displaced",
+          "mean_macro_f1_decrease": -1.9968451211582748e-05,
+          "std": 0.005482660134726211
+        },
+        {
+          "feature": "Daytime/evening attendance",
+          "mean_macro_f1_decrease": -0.00043950732793814897,
+          "std": 0.003168119221535485
+        },
+        {
+          "feature": "Educational special needs",
+          "mean_macro_f1_decrease": -0.0005800889172219843,
+          "std": 0.0007836859021552485
+        },
+        {
+          "feature": "Mother's qualification",
+          "mean_macro_f1_decrease": -0.002720178384692873,
+          "std": 0.005252316542076562
+        },
+        {
+          "feature": "Application order",
+          "mean_macro_f1_decrease": -0.010043915559152915,
+          "std": 0.006575175120965169
+        }
+      ],
+      "feature_count": 20,
+      "features": [
+        "Application mode",
+        "Application order",
+        "Course",
+        "Daytime/evening attendance",
+        "Previous qualification",
+        "Previous qualification (grade)",
+        "Mother's qualification",
+        "Father's qualification",
+        "Mother's occupation",
+        "Father's occupation",
+        "Admission grade",
+        "Displaced",
+        "Educational special needs",
+        "Debtor",
+        "Tuition fees up to date",
+        "Scholarship holder",
+        "International",
+        "Unemployment rate",
+        "Inflation rate",
+        "GDP"
+      ],
+      "model_file": "models/enrolment_model.joblib"
+    },
+    "first_semester": {
+      "selected_model": "random_forest",
+      "candidate_validation_metrics": {
+        "logistic_regression": {
+          "validation": {
+            "accuracy": 0.7471751412429378,
+            "balanced_accuracy": 0.6105186834845823,
+            "macro_f1": 0.5758305415968733,
+            "weighted_f1": 0.6889282511900368,
+            "dropout_recall": 0.8414096916299559,
+            "multiclass_roc_auc_ovr_macro": 0.818820916562053,
+            "log_loss": 0.6620076277960673,
+            "multiclass_brier_score": 0.36756024385834407,
+            "expected_calibration_error_10_bin": 0.06800864065290838,
+            "per_class": {
+              "Dropout": {
+                "precision": 0.7549407114624506,
+                "recall": 0.8414096916299559,
+                "f1-score": 0.7958333333333333,
+                "support": 227
+              },
+              "Enrolled": {
+                "precision": 0.5384615384615384,
+                "recall": 0.05511811023622047,
+                "f1-score": 0.1,
+                "support": 127
+              },
+              "Graduate": {
+                "precision": 0.748868778280543,
+                "recall": 0.9350282485875706,
+                "f1-score": 0.8316582914572864,
+                "support": 354
+              }
+            },
+            "confusion_matrix": [
+              [
+                191,
+                2,
+                34
+              ],
+              [
+                43,
+                7,
+                77
+              ],
+              [
+                19,
+                4,
+                331
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "Dropout",
+              "Enrolled",
+              "Graduate"
+            ]
+          }
+        },
+        "random_forest": {
+          "validation": {
+            "accuracy": 0.7570621468926554,
+            "balanced_accuracy": 0.6736906803994382,
+            "macro_f1": 0.6802716341892571,
+            "weighted_f1": 0.746547493873176,
+            "dropout_recall": 0.7797356828193832,
+            "multiclass_roc_auc_ovr_macro": 0.8635217666132556,
+            "log_loss": 0.6323334912473243,
+            "multiclass_brier_score": 0.35203303587751317,
+            "expected_calibration_error_10_bin": 0.032728745918763444,
+            "per_class": {
+              "Dropout": {
+                "precision": 0.8119266055045872,
+                "recall": 0.7797356828193832,
+                "f1-score": 0.7955056179775281,
+                "support": 227
+              },
+              "Enrolled": {
+                "precision": 0.4838709677419355,
+                "recall": 0.3543307086614173,
+                "f1-score": 0.4090909090909091,
+                "support": 127
+              },
+              "Graduate": {
+                "precision": 0.7909319899244333,
+                "recall": 0.8870056497175142,
+                "f1-score": 0.8362183754993342,
+                "support": 354
+              }
+            },
+            "confusion_matrix": [
+              [
+                177,
+                19,
+                31
+              ],
+              [
+                30,
+                45,
+                52
+              ],
+              [
+                11,
+                29,
+                314
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "Dropout",
+              "Enrolled",
+              "Graduate"
+            ]
+          }
+        },
+        "hist_gradient_boosting": {
+          "validation": {
+            "accuracy": 0.7598870056497176,
+            "balanced_accuracy": 0.6473862144070638,
+            "macro_f1": 0.6498696884762751,
+            "weighted_f1": 0.7301047113696276,
+            "dropout_recall": 0.7973568281938326,
+            "multiclass_roc_auc_ovr_macro": 0.8599959620276275,
+            "log_loss": 0.6267442059090557,
+            "multiclass_brier_score": 0.3480453123506367,
+            "expected_calibration_error_10_bin": 0.0648053085737112,
+            "per_class": {
+              "Dropout": {
+                "precision": 0.8153153153153153,
+                "recall": 0.7973568281938326,
+                "f1-score": 0.8062360801781737,
+                "support": 227
+              },
+              "Enrolled": {
+                "precision": 0.5869565217391305,
+                "recall": 0.2125984251968504,
+                "f1-score": 0.31213872832369943,
+                "support": 127
+              },
+              "Graduate": {
+                "precision": 0.75,
+                "recall": 0.9322033898305084,
+                "f1-score": 0.8312342569269522,
+                "support": 354
+              }
+            },
+            "confusion_matrix": [
+              [
+                181,
+                6,
+                40
+              ],
+              [
+                30,
+                27,
+                70
+              ],
+              [
+                11,
+                13,
+                330
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "Dropout",
+              "Enrolled",
+              "Graduate"
+            ]
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.7344632768361582,
+        "balanced_accuracy": 0.663202490124064,
+        "macro_f1": 0.6678142508099633,
+        "weighted_f1": 0.7299148088097278,
+        "dropout_recall": 0.6971830985915493,
+        "multiclass_roc_auc_ovr_macro": 0.8570642367872097,
+        "log_loss": 0.6563214376107316,
+        "multiclass_brier_score": 0.3693737900002582,
+        "expected_calibration_error_10_bin": 0.058922707753839114,
+        "per_class": {
+          "Dropout": {
+            "precision": 0.7586206896551724,
+            "recall": 0.6971830985915493,
+            "f1-score": 0.726605504587156,
+            "support": 284
+          },
+          "Enrolled": {
+            "precision": 0.46206896551724136,
+            "recall": 0.42138364779874216,
+            "f1-score": 0.4407894736842105,
+            "support": 159
+          },
+          "Graduate": {
+            "precision": 0.8037578288100209,
+            "recall": 0.8710407239819005,
+            "f1-score": 0.8360477741585234,
+            "support": 442
+          }
+        },
+        "confusion_matrix": [
+          [
+            198,
+            40,
+            46
+          ],
+          [
+            44,
+            67,
+            48
+          ],
+          [
+            19,
+            38,
+            385
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Dropout",
+          "Enrolled",
+          "Graduate"
+        ]
+      },
+      "fairness": {
+        "gender": [
+          {
+            "group": "Female",
+            "sample_size": 570,
+            "actual_dropout_count": 139,
+            "actual_dropout_rate": 0.24385964912280703,
+            "dropout_recall": 0.697841726618705,
+            "dropout_false_negative_rate": 0.302158273381295,
+            "mean_dropout_probability": 0.2693675596733144,
+            "calibration_gap": 0.025507910550507357,
+            "dropout_brier_score": 0.10253487886617858,
+            "false_negative_count": 42
+          },
+          {
+            "group": "Male",
+            "sample_size": 315,
+            "actual_dropout_count": 145,
+            "actual_dropout_rate": 0.4603174603174603,
+            "dropout_recall": 0.696551724137931,
+            "dropout_false_negative_rate": 0.303448275862069,
+            "mean_dropout_probability": 0.39604266984460385,
+            "calibration_gap": -0.06427479047285645,
+            "dropout_brier_score": 0.14453221233933625,
+            "false_negative_count": 44
+          }
+        ],
+        "age_band": [
+          {
+            "group": "21-24",
+            "sample_size": 161,
+            "actual_dropout_count": 48,
+            "actual_dropout_rate": 0.2981366459627329,
+            "dropout_recall": 0.7083333333333334,
+            "dropout_false_negative_rate": 0.29166666666666663,
+            "mean_dropout_probability": 0.32671203089032846,
+            "calibration_gap": 0.028575384927595537,
+            "dropout_brier_score": 0.12319670879463093,
+            "false_negative_count": 14
+          },
+          {
+            "group": "25+",
+            "sample_size": 234,
+            "actual_dropout_count": 129,
+            "actual_dropout_rate": 0.5512820512820513,
+            "dropout_recall": 0.8062015503875969,
+            "dropout_false_negative_rate": 0.1937984496124031,
+            "mean_dropout_probability": 0.4880083419648561,
+            "calibration_gap": -0.06327370931719523,
+            "dropout_brier_score": 0.13955370836285938,
+            "false_negative_count": 25
+          },
+          {
+            "group": "<=20",
+            "sample_size": 490,
+            "actual_dropout_count": 107,
+            "actual_dropout_rate": 0.21836734693877552,
+            "dropout_recall": 0.5607476635514018,
+            "dropout_false_negative_rate": 0.4392523364485982,
+            "mean_dropout_probability": 0.227547675554531,
+            "calibration_gap": 0.00918032861575549,
+            "dropout_brier_score": 0.10506589789340416,
+            "false_negative_count": 47
+          }
+        ]
+      },
+      "global_permutation_importance": [
+        {
+          "feature": "Curricular units 1st sem (approved)",
+          "mean_macro_f1_decrease": 0.16677941157464543,
+          "std": 0.013779407406731857
+        },
+        {
+          "feature": "Tuition fees up to date",
+          "mean_macro_f1_decrease": 0.04898862872568536,
+          "std": 0.007527343645997853
+        },
+        {
+          "feature": "Curricular units 1st sem (evaluations)",
+          "mean_macro_f1_decrease": 0.03690425803549782,
+          "std": 0.011398858183927399
+        },
+        {
+          "feature": "Curricular units 1st sem (grade)",
+          "mean_macro_f1_decrease": 0.03140660268750798,
+          "std": 0.007502719209739888
+        },
+        {
+          "feature": "Curricular units 1st sem (enrolled)",
+          "mean_macro_f1_decrease": 0.02479355522313614,
+          "std": 0.005607523580141379
+        },
+        {
+          "feature": "Course",
+          "mean_macro_f1_decrease": 0.019079967290539037,
+          "std": 0.006037823224326016
+        },
+        {
+          "feature": "GDP",
+          "mean_macro_f1_decrease": 0.009988985983651071,
+          "std": 0.004179020314081249
+        },
+        {
+          "feature": "Inflation rate",
+          "mean_macro_f1_decrease": 0.009918892854747119,
+          "std": 0.004260981249400037
+        },
+        {
+          "feature": "Displaced",
+          "mean_macro_f1_decrease": 0.009529811155257913,
+          "std": 0.0034747608539479054
+        },
+        {
+          "feature": "Scholarship holder",
+          "mean_macro_f1_decrease": 0.00812046510598612,
+          "std": 0.007995550835576659
+        },
+        {
+          "feature": "Father's qualification",
+          "mean_macro_f1_decrease": 0.0074817654657898915,
+          "std": 0.0037395608234920127
+        },
+        {
+          "feature": "Application mode",
+          "mean_macro_f1_decrease": 0.007417123781224996,
+          "std": 0.004441441267131596
+        },
+        {
+          "feature": "Mother's qualification",
+          "mean_macro_f1_decrease": 0.0070611147094827706,
+          "std": 0.004001514921748384
+        },
+        {
+          "feature": "Unemployment rate",
+          "mean_macro_f1_decrease": 0.006992548052343114,
+          "std": 0.004241988021333154
+        },
+        {
+          "feature": "Previous qualification (grade)",
+          "mean_macro_f1_decrease": 0.006454167021654837,
+          "std": 0.003747012506121161
+        },
+        {
+          "feature": "Admission grade",
+          "mean_macro_f1_decrease": 0.005674636416017176,
+          "std": 0.004935046585877145
+        },
+        {
+          "feature": "Father's occupation",
+          "mean_macro_f1_decrease": 0.005226545890436325,
+          "std": 0.0040204291086251365
+        },
+        {
+          "feature": "Mother's occupation",
+          "mean_macro_f1_decrease": 0.0048236520108641216,
+          "std": 0.007386231529581703
+        },
+        {
+          "feature": "Previous qualification",
+          "mean_macro_f1_decrease": 0.003552751319227861,
+          "std": 0.003802698774387891
+        },
+        {
+          "feature": "Curricular units 1st sem (credited)",
+          "mean_macro_f1_decrease": 0.003452477647954318,
+          "std": 0.00440425081281119
+        },
+        {
+          "feature": "Daytime/evening attendance",
+          "mean_macro_f1_decrease": 0.0030117725440045834,
+          "std": 0.0030085613440142215
+        },
+        {
+          "feature": "Application order",
+          "mean_macro_f1_decrease": 0.0023721062802378734,
+          "std": 0.004333777330246986
+        },
+        {
+          "feature": "Debtor",
+          "mean_macro_f1_decrease": 0.0022539714273512052,
+          "std": 0.004911829486698336
+        },
+        {
+          "feature": "Educational special needs",
+          "mean_macro_f1_decrease": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "International",
+          "mean_macro_f1_decrease": -0.00014220640313415225,
+          "std": 0.0008696494561478069
+        },
+        {
+          "feature": "Curricular units 1st sem (without evaluations)",
+          "mean_macro_f1_decrease": -0.0004488219056110854,
+          "std": 0.0008337190224263535
+        }
+      ],
+      "feature_count": 26,
+      "features": [
+        "Application mode",
+        "Application order",
+        "Course",
+        "Daytime/evening attendance",
+        "Previous qualification",
+        "Previous qualification (grade)",
+        "Mother's qualification",
+        "Father's qualification",
+        "Mother's occupation",
+        "Father's occupation",
+        "Admission grade",
+        "Displaced",
+        "Educational special needs",
+        "Debtor",
+        "Tuition fees up to date",
+        "Scholarship holder",
+        "International",
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (enrolled)",
+        "Curricular units 1st sem (evaluations)",
+        "Curricular units 1st sem (approved)",
+        "Curricular units 1st sem (grade)",
+        "Curricular units 1st sem (without evaluations)",
+        "Unemployment rate",
+        "Inflation rate",
+        "GDP"
+      ],
+      "model_file": "models/semester1_model.joblib"
+    }
+  }
+}

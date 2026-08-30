@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explainable student success decision support">
+  <title>EduGuard AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { ink: "#17233d", ocean: "#155e75", mint: "#dff7ef", coral: "#e85d4a" },
+        boxShadow: { soft: "0 18px 50px rgba(23,35,61,.10)" }
+      }}
+    };
+  </script>
+  <style>
+    body { background: radial-gradient(circle at 90% 0%, #dff7ef 0, transparent 34rem), #f7f9fc; }
+    .gauge { background: conic-gradient(var(--gauge-color) calc(var(--risk) * 1%), #e5e7eb 0); }
+    .gauge::after { content:""; position:absolute; inset:14px; border-radius:9999px; background:white; }
+    :focus-visible { outline: 3px solid #0891b2; outline-offset: 3px; }
+  </style>
+</head>
+<body class="min-h-screen text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:m-3 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+  <header class="border-b border-slate-200/80 bg-white/80 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="grid h-11 w-11 place-items-center rounded-2xl bg-ocean text-xl font-black text-white" aria-hidden="true">E</div>
+        <div><p class="text-lg font-extrabold leading-tight">EduGuard AI</p><p class="text-xs text-slate-500">Explainable student success support</p></div>
+      </div>
+      <a href="/docs" class="rounded-lg px-3 py-2 text-sm font-semibold text-ocean hover:bg-cyan-50">API docs</a>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+    <section class="mb-10 max-w-3xl">
+      <span class="rounded-full bg-mint px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">Human-in-the-loop analytics</span>
+      <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Spot support needs early.<br><span class="text-ocean">Understand every estimate.</span></h1>
+      <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Review an individual assessment or analyse a CSV cohort. Explanations show how each factor changed the local dropout estimate.</p>
+    </section>
+
+    <div class="mb-7 inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm" role="tablist" aria-label="Assessment mode">
+      <button id="individual-tab" role="tab" aria-selected="true" aria-controls="individual-panel" class="rounded-lg bg-ink px-5 py-2.5 text-sm font-bold text-white">Individual</button>
+      <button id="batch-tab" role="tab" aria-selected="false" aria-controls="batch-panel" class="rounded-lg px-5 py-2.5 text-sm font-bold text-slate-600">Batch CSV</button>
+    </div>
+
+    <section id="individual-panel" role="tabpanel" aria-labelledby="individual-tab">
+      <div class="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.8fr)]">
+        <form id="assessment-form" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-100 pb-6">
+            <label class="block min-w-64 text-sm font-bold">Assessment stage
+              <select id="stage" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-medium">
+                <option value="enrolment">At enrolment</option>
+                <option value="first_semester">After first semester</option>
+              </select>
+            </label>
+            <button id="example-button" type="button" class="rounded-xl border border-ocean px-4 py-2.5 text-sm font-bold text-ocean hover:bg-cyan-50">Load example</button>
+          </div>
+          <div id="model-notice" class="mt-5 hidden rounded-xl border px-4 py-3 text-sm" role="status"></div>
+          <div id="feature-form" class="mt-6 grid gap-5 sm:grid-cols-2" aria-live="polite"></div>
+          <button id="predict-button" class="mt-7 w-full rounded-xl bg-ocean px-5 py-3.5 font-bold text-white shadow-lg shadow-cyan-900/15 hover:bg-cyan-800 disabled:cursor-not-allowed disabled:opacity-50">Generate assessment</button>
+          <p id="form-error" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert"></p>
+        </form>
+
+        <aside id="result-panel" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8" aria-live="polite">
+          <div id="result-empty" class="grid min-h-80 place-items-center text-center">
+            <div><div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-mint text-2xl" aria-hidden="true">↗</div><h2 class="mt-5 text-xl font-extrabold">Your explanation appears here</h2><p class="mt-2 max-w-xs text-sm leading-6 text-slate-500">Submit the form to view outcome probabilities, local factors, and support suggestions.</p></div>
+          </div>
+          <div id="result-content" class="hidden">
+            <div class="flex items-center justify-between"><div><p class="text-xs font-bold uppercase tracking-widest text-slate-500">Dropout estimate</p><h2 id="risk-heading" class="mt-1 text-2xl font-black"></h2></div><div id="gauge" class="gauge relative grid h-24 w-24 place-items-center rounded-full" style="--risk:0;--gauge-color:#10b981"><span id="gauge-value" class="relative z-10 text-xl font-black">0%</span></div></div>
+            <div id="probabilities" class="mt-6 grid grid-cols-2 gap-3"></div>
+            <p class="mt-3 text-xs text-slate-500">Predicted outcome: <strong id="predicted-outcome" class="text-ink"></strong> · Confidence: <strong id="prediction-confidence" class="text-ink"></strong></p>
+            <p class="mt-1 text-xs text-slate-500">Model version: <code id="model-version" class="rounded bg-slate-100 px-1.5 py-0.5 text-ink"></code></p>
+            <div class="mt-7"><h3 class="font-extrabold">What influenced this estimate</h3><div id="factors" class="mt-3 space-y-3"></div></div>
+            <div class="mt-7"><h3 class="font-extrabold">Support suggestions</h3><div id="suggestions" class="mt-3 space-y-3"></div></div>
+            <p id="disclaimer" class="mt-7 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-900"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="batch-panel" class="hidden" role="tabpanel" aria-labelledby="batch-tab">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+        <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div><h2 class="text-2xl font-black">Cohort dashboard</h2><p class="mt-2 text-sm text-slate-500">The CSV header must use the feature names shown by the selected stage. Sensitive columns are ignored.</p></div>
+          <label class="block text-sm font-bold">Assessment stage
+            <select id="batch-stage" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 md:w-64">
+              <option value="enrolment">At enrolment</option>
+              <option value="first_semester">After first semester</option>
+            </select>
+          </label>
+        </div>
+        <form id="batch-form" class="mt-7">
+          <label for="csv-file" id="drop-zone" class="block cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-10 text-center hover:border-ocean hover:bg-cyan-50">
+            <span class="text-3xl" aria-hidden="true">⇧</span><span class="mt-2 block font-extrabold">Choose a CSV file</span><span id="file-label" class="mt-1 block text-sm text-slate-500">UTF-8, within configured upload limits</span>
+          </label>
+          <input id="csv-file" type="file" accept=".csv,text/csv" required class="sr-only">
+          <button class="mt-5 rounded-xl bg-ocean px-6 py-3 font-bold text-white hover:bg-cyan-800">Analyse cohort</button>
+          <p id="batch-error" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert"></p>
+        </form>
+      </div>
+
+      <div id="batch-results" class="mt-7 hidden">
+        <div id="aggregate-cards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <div class="rounded-3xl border border-slate-200 bg-white p-6"><h3 class="font-extrabold">Risk distribution</h3><div id="risk-chart" class="mt-5 space-y-4"></div></div>
+          <div class="rounded-3xl border border-slate-200 bg-white p-6"><h3 class="font-extrabold">Outcome distribution</h3><div id="outcome-chart" class="mt-5 space-y-4"></div></div>
+        </div>
+        <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 p-5">
+            <label class="text-sm font-bold">Filter rows
+              <select id="row-filter" class="ml-2 rounded-lg border border-slate-300 px-3 py-2"><option value="all">All</option><option value="high">High risk</option><option value="moderate">Moderate risk</option><option value="low">Low risk</option><option value="error">Errors</option></select>
+            </label>
+            <button id="download-button" class="rounded-xl border border-ocean px-4 py-2 text-sm font-bold text-ocean">Download results CSV</button>
+          </div>
+          <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-5 py-3">Anonymous ID</th><th class="px-5 py-3">Status</th><th class="px-5 py-3">Outcome</th><th class="px-5 py-3">Dropout</th><th class="px-5 py-3">Risk</th><th class="px-5 py-3">Top factor / error</th></tr></thead><tbody id="batch-rows" class="divide-y divide-slate-100"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="mx-auto max-w-7xl px-5 py-10 text-xs leading-5 text-slate-500 lg:px-8">EduGuard AI supports—not replaces—professional judgement. Protected personal characteristics are never sent to the prediction model.</footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

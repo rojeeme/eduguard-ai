@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "purpose": "Training medians for schema examples and local perturbations",
+    "random_seed": 42,
+    "dataset_sha256": "a1b1a6531bbb93a5c7fdf0093b47172776652a4ffb12342fb79655c85b74801b"
+  },
+  "stages": {
+    "enrolment": {
+      "Application mode": 17.0,
+      "Application order": 1.0,
+      "Course": 9238.0,
+      "Daytime/evening attendance": 1.0,
+      "Previous qualification": 1.0,
+      "Previous qualification (grade)": 133.1,
+      "Mother's qualification": 19.0,
+      "Father's qualification": 19.0,
+      "Mother's occupation": 5.0,
+      "Father's occupation": 7.0,
+      "Admission grade": 126.0,
+      "Displaced": 1.0,
+      "Educational special needs": 0.0,
+      "Debtor": 0.0,
+      "Tuition fees up to date": 1.0,
+      "Scholarship holder": 0.0,
+      "International": 0.0,
+      "Unemployment rate": 11.1,
+      "Inflation rate": 1.4,
+      "GDP": 0.32
+    },
+    "first_semester": {
+      "Application mode": 17.0,
+      "Application order": 1.0,
+      "Course": 9238.0,
+      "Daytime/evening attendance": 1.0,
+      "Previous qualification": 1.0,
+      "Previous qualification (grade)": 133.1,
+      "Mother's qualification": 19.0,
+      "Father's qualification": 19.0,
+      "Mother's occupation": 5.0,
+      "Father's occupation": 7.0,
+      "Admission grade": 126.0,
+      "Displaced": 1.0,
+      "Educational special needs": 0.0,
+      "Debtor": 0.0,
+      "Tuition fees up to date": 1.0,
+      "Scholarship holder": 0.0,
+      "International": 0.0,
+      "Curricular units 1st sem (credited)": 0.0,
+      "Curricular units 1st sem (enrolled)": 6.0,
+      "Curricular units 1st sem (evaluations)": 8.0,
+      "Curricular units 1st sem (approved)": 5.0,
+      "Curricular units 1st sem (grade)": 12.32,
+      "Curricular units 1st sem (without evaluations)": 0.0,
+      "Unemployment rate": 11.1,
+      "Inflation rate": 1.4,
+      "GDP": 0.32
+    }
+  }
+}

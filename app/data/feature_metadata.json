@@ -1,0 +1,135 @@
+{
+  "dataset": {
+    "id": 697,
+    "name": "Predict Students' Dropout and Academic Success",
+    "source": "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success",
+    "license": "CC BY 4.0",
+    "target": "Target",
+    "classes": ["Dropout", "Enrolled", "Graduate"]
+  },
+  "stages": {
+    "enrolment": {
+      "description": "Information available at or before enrolment; all semester outcomes are excluded.",
+      "excluded_patterns": ["1st sem", "2nd sem"]
+    },
+    "first_semester": {
+      "description": "Enrolment information plus first-semester outcomes; all second-semester outcomes are excluded.",
+      "excluded_patterns": ["2nd sem"]
+    }
+  },
+  "sensitive_attributes": {
+    "Gender": {
+      "use": "fairness_audit_only",
+      "values": {"0": "Female", "1": "Male"}
+    },
+    "Nacionality": {
+      "use": "fairness_audit_only",
+      "note": "Source dataset spelling is retained."
+    },
+    "Marital status": {
+      "use": "fairness_audit_only"
+    },
+    "Age at enrollment": {
+      "use": "fairness_audit_only",
+      "audit_bands": ["<=20", "21-24", "25+"]
+    }
+  },
+  "features": [
+    {"name": "Marital status", "kind": "categorical_code", "availability": "enrolment", "predictive_use": false},
+    {
+      "name": "Application mode", "label": "Application route",
+      "description": "How the student entered the institution.",
+      "kind": "categorical_code", "availability": "enrolment", "predictive_use": true,
+      "options": [
+        {"value": 1, "label": "First phase – general"}, {"value": 17, "label": "Second phase – general"},
+        {"value": 18, "label": "Third phase – general"}, {"value": 39, "label": "Applicant over age 23"},
+        {"value": 42, "label": "Transfer"}, {"value": 43, "label": "Change of course"},
+        {"value": 44, "label": "Technological specialisation diploma"},
+        {"value": 51, "label": "Change of institution/course"},
+        {"value": 53, "label": "Short-cycle diploma"}, {"value": 15, "label": "International applicant"},
+        {"value": 2, "label": "Other statutory route"}
+      ]
+    },
+    {
+      "name": "Application order", "label": "Application preference order",
+      "description": "0 is first choice and 9 is last choice.",
+      "kind": "ordinal", "availability": "enrolment", "predictive_use": true,
+      "min": 0, "max": 9, "step": 1, "actionable": true
+    },
+    {
+      "name": "Course", "label": "Degree programme",
+      "description": "Programme selected by the student.",
+      "kind": "categorical_code", "availability": "enrolment", "predictive_use": true,
+      "actionable": true,
+      "options": [
+        {"value": 33, "label": "Biofuel Production Technologies"},
+        {"value": 171, "label": "Animation and Multimedia Design"},
+        {"value": 8014, "label": "Social Service – evening"},
+        {"value": 9003, "label": "Agronomy"}, {"value": 9070, "label": "Communication Design"},
+        {"value": 9085, "label": "Veterinary Nursing"}, {"value": 9119, "label": "Informatics Engineering"},
+        {"value": 9130, "label": "Equinculture"}, {"value": 9147, "label": "Management"},
+        {"value": 9238, "label": "Social Service"}, {"value": 9254, "label": "Tourism"},
+        {"value": 9500, "label": "Nursing"}, {"value": 9556, "label": "Oral Hygiene"},
+        {"value": 9670, "label": "Advertising and Marketing Management"},
+        {"value": 9773, "label": "Journalism and Communication"},
+        {"value": 9853, "label": "Basic Education"},
+        {"value": 9991, "label": "Management – evening"}
+      ]
+    },
+    {
+      "name": "Daytime/evening attendance", "label": "Attendance schedule",
+      "description": "Whether the programme is attended during the day or evening.",
+      "kind": "categorical_code", "availability": "enrolment", "predictive_use": true,
+      "actionable": true,
+      "options": [{"value": 1, "label": "Daytime"}, {"value": 0, "label": "Evening"}]
+    },
+    {
+      "name": "Previous qualification", "label": "Previous qualification",
+      "description": "Highest qualification used for admission.",
+      "kind": "categorical_code", "availability": "enrolment", "predictive_use": true,
+      "options": [
+        {"value": 1, "label": "Secondary education"}, {"value": 2, "label": "Bachelor's degree"},
+        {"value": 3, "label": "Higher-education degree"}, {"value": 4, "label": "Master's degree"},
+        {"value": 5, "label": "Doctorate"}, {"value": 39, "label": "Technological specialisation"},
+        {"value": 40, "label": "First-cycle degree"}, {"value": 42, "label": "Professional higher technical course"},
+        {"value": 43, "label": "Second-cycle master's"}, {"value": 19, "label": "Basic education"},
+        {"value": 12, "label": "Other qualification"}
+      ]
+    },
+    {
+      "name": "Previous qualification (grade)", "label": "Previous qualification grade",
+      "description": "Grade on the source dataset's 0–200 scale.",
+      "kind": "numeric", "availability": "enrolment", "predictive_use": true,
+      "min": 0, "max": 200, "step": 0.1
+    },
+    {"name": "Nacionality", "kind": "categorical_code", "availability": "enrolment", "predictive_use": false},
+    {"name": "Mother's qualification", "label": "Mother/guardian qualification code", "description": "UCI education code (1–44); use the example value if unknown.", "kind": "categorical_code", "availability": "enrolment", "predictive_use": true, "min": 1, "max": 44},
+    {"name": "Father's qualification", "label": "Father/guardian qualification code", "description": "UCI education code (1–44); use the example value if unknown.", "kind": "categorical_code", "availability": "enrolment", "predictive_use": true, "min": 1, "max": 44},
+    {"name": "Mother's occupation", "label": "Mother/guardian occupation code", "description": "UCI occupation code; use the example value if unknown.", "kind": "categorical_code", "availability": "enrolment", "predictive_use": true, "min": 0, "max": 194},
+    {"name": "Father's occupation", "label": "Father/guardian occupation code", "description": "UCI occupation code; use the example value if unknown.", "kind": "categorical_code", "availability": "enrolment", "predictive_use": true, "min": 0, "max": 195},
+    {"name": "Admission grade", "label": "Admission grade", "description": "Admission score on the 0–200 scale.", "kind": "numeric", "availability": "enrolment", "predictive_use": true, "min": 0, "max": 200, "step": 0.1},
+    {"name": "Displaced", "label": "Living away from home", "description": "Whether study required relocation.", "kind": "binary", "availability": "enrolment", "predictive_use": true, "actionable": true},
+    {"name": "Educational special needs", "label": "Educational support needs recorded", "kind": "binary", "availability": "enrolment", "predictive_use": true, "actionable": true},
+    {"name": "Debtor", "label": "Outstanding institutional debt", "kind": "binary", "availability": "enrolment", "predictive_use": true, "actionable": true},
+    {"name": "Tuition fees up to date", "label": "Tuition fees up to date", "kind": "binary", "availability": "enrolment", "predictive_use": true, "actionable": true},
+    {"name": "Gender", "kind": "binary", "availability": "enrolment", "predictive_use": false},
+    {"name": "Scholarship holder", "label": "Scholarship holder", "kind": "binary", "availability": "enrolment", "predictive_use": true, "actionable": true},
+    {"name": "Age at enrollment", "kind": "numeric", "availability": "enrolment", "predictive_use": false},
+    {"name": "International", "kind": "binary", "availability": "enrolment", "predictive_use": true},
+    {"name": "Curricular units 1st sem (credited)", "label": "Semester 1 units credited", "kind": "numeric", "availability": "first_semester", "predictive_use": true, "min": 0, "actionable": true},
+    {"name": "Curricular units 1st sem (enrolled)", "label": "Semester 1 units enrolled", "kind": "numeric", "availability": "first_semester", "predictive_use": true, "min": 0, "actionable": true},
+    {"name": "Curricular units 1st sem (evaluations)", "label": "Semester 1 evaluations", "kind": "numeric", "availability": "first_semester", "predictive_use": true, "min": 0, "actionable": true},
+    {"name": "Curricular units 1st sem (approved)", "label": "Semester 1 units passed", "kind": "numeric", "availability": "first_semester", "predictive_use": true, "min": 0, "actionable": true},
+    {"name": "Curricular units 1st sem (grade)", "label": "Semester 1 average grade", "description": "Average on the source dataset's 0–20 scale.", "kind": "numeric", "availability": "first_semester", "predictive_use": true, "min": 0, "max": 20, "step": 0.1, "actionable": true},
+    {"name": "Curricular units 1st sem (without evaluations)", "label": "Semester 1 units without evaluation", "kind": "numeric", "availability": "first_semester", "predictive_use": true, "min": 0, "actionable": true},
+    {"name": "Curricular units 2nd sem (credited)", "kind": "numeric", "availability": "second_semester_excluded", "predictive_use": false},
+    {"name": "Curricular units 2nd sem (enrolled)", "kind": "numeric", "availability": "second_semester_excluded", "predictive_use": false},
+    {"name": "Curricular units 2nd sem (evaluations)", "kind": "numeric", "availability": "second_semester_excluded", "predictive_use": false},
+    {"name": "Curricular units 2nd sem (approved)", "kind": "numeric", "availability": "second_semester_excluded", "predictive_use": false},
+    {"name": "Curricular units 2nd sem (grade)", "kind": "numeric", "availability": "second_semester_excluded", "predictive_use": false},
+    {"name": "Curricular units 2nd sem (without evaluations)", "kind": "numeric", "availability": "second_semester_excluded", "predictive_use": false},
+    {"name": "Unemployment rate", "kind": "numeric", "availability": "enrolment", "predictive_use": true},
+    {"name": "Inflation rate", "kind": "numeric", "availability": "enrolment", "predictive_use": true},
+    {"name": "GDP", "kind": "numeric", "availability": "enrolment", "predictive_use": true}
+  ]
+}
